@@ -451,22 +451,17 @@ let
       // extraMeta;
     });
 
-  # FIPS 140-3 validated provider built from OpenSSL 3.1.2.
+  # FIPS 140-3 validated provider built from OpenSSL 3.5.9.
   # OpenSSL policy: a provider built from a validated 3.x release can be used with any other 3.x release.
   # We build this once and copy fips.so into whichever package has enableFIPS = true (3.x only).
   fipsProvider =
     (common {
-      version = "3.1.2";
-      hash = "sha256-oM5puLl+pqNblodSNapFO5Zro8uory3iNlfYtnZ9ZTk=";
+      version = "3.5.9";
+      hash = "sha256-YD9WAuLu8A13+9Qp003NWCK7MBdXobyc2yTGcPHrhZo=";
       patches = [
         ./3.5/nix-ssl-cert-file.patch
         ./3.5/openssl-disable-kernel-detection.patch
-        (
-          if stdenv.hostPlatform.isDarwin then
-            ./3.5/use-etc-ssl-certs-darwin.patch
-          else
-            ./3.1/use-etc-ssl-certs.patch
-        )
+        ./3.5/use-etc-ssl-certs.patch
       ];
     }).overrideAttrs
       (o: {
@@ -476,7 +471,7 @@ let
         installTargets = "install_fips";
         # install_fips only writes lib/ossl-modules/fips.so, so only the default output is needed
         outputs = [ "out" ];
-        # skip the test suite, we only need the provider module, not a verified OpenSSL 3.1.2 install
+        # skip the test suite, we only need the provider module, not a verified OpenSSL 3.5.9 install
         doCheck = false;
         doInstallCheck = false;
         # common's postInstall moves bin/include/etc between outputs — those dirs don't exist after install_fips which only writes lib/ossl-modules/fips.so

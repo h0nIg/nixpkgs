@@ -5799,6 +5799,8 @@ with pkgs;
     openssl_4_1
     ;
 
+  openssl_3_5_fips = openssl_3_5.override { enableFIPS = true; };
+
   inherit
     (callPackage ../development/libraries/physfs {
     })
